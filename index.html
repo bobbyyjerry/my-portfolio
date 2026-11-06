@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Audu Robert Yashim</title>
+<meta name="description" content="Audu Robert Yashim: software and AI engineer and web developer based in China. Projects, skills and contact.">
+<meta property="og:title" content="Audu Robert Yashim | Software & AI Engineer">
+<meta property="og:description" content="Software and AI engineer and web developer based in China.">
+<meta property="og:image" content="images/me.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one calm column, photo beside the intro, plain sections separated by space. */
+:root {
+  --bg: #F7FBFE;
+  --soft: #E3F2FC;
+  --ink: #10202E;
+  --muted: #536679;
+  --line: #D3E6F4;
+  --accent: #0E86D4;
+  --font: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1520; --soft: #142235; --ink: #E6F0F8; --muted: #91A5B8; --line: #213349; --accent: #6CC4F5;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1520; --soft: #142235; --ink: #E6F0F8; --muted: #91A5B8; --line: #213349; --accent: #6CC4F5;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance; }
+
+.wrap {
+  max-width: 960px; margin-inline: auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+/* Nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+.nav .name { font-weight: 700; color: var(--ink); text-decoration: none; }
+.nav nav { display: flex; gap: 22px; }
+.nav nav a { color: var(--muted); text-decoration: none; font-size: .95rem; font-weight: 500; }
+.nav nav a:hover { color: var(--ink); }
+@media (max-width: 480px) { .nav nav { gap: 14px; } .nav nav a { font-size: .9rem; } }
+
+/* Hero */
+.hero .wrap { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: center; padding-block: 72px; }
+.hero-text { min-width: 0; }
+.available { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--muted); }
+.available::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22A45D; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 700; letter-spacing: -.02em; margin-top: 12px; }
+.hero .role { font-size: 1.2rem; color: var(--muted); margin: 8px 0 18px; }
+.hero .intro { max-width: 52ch; margin: 0 0 28px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-block; padding: 11px 20px; border-radius: 8px; font: 600 .95rem var(--font);
+  text-decoration: none; border: 1px solid var(--accent);
+}
+.btn-main { background: var(--accent); color: var(--bg); }
+.btn-main:hover { opacity: .9; }
+.btn-plain { color: var(--accent); background: transparent; }
+.btn-plain:hover { background: var(--soft); }
+.photo { width: 100%; max-width: 300px; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: var(--soft); justify-self: center; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 85%; display: block; }
+
+@media (max-width: 760px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 32px; padding-block: 40px 56px; }
+  .photo { order: -1; max-width: 240px; justify-self: start; }
+}
+
+/* Sections */
+section.block { border-top: 1px solid var(--line); }
+section.block .wrap { padding-block: 64px; }
+section.block h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 20px; }
+.about p { max-width: 65ch; margin: 0 0 16px; }
+.skills { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 24px 0 0; list-style: none; }
+.skills li { padding: 6px 14px; border-radius: 999px; background: var(--soft); font-size: .92rem; font-weight: 500; }
+
+/* Projects */
+.projects { display: grid; gap: 24px; }
+.card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; grid-template-columns: 1.1fr 1fr; min-width: 0; background: var(--bg); }
+.card > * { min-width: 0; }
+.card .thumb { display: block; aspect-ratio: 16 / 10; max-width: 100%; background: var(--soft); border-right: 1px solid var(--line); }
+.card .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.card-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.card h3 { font-size: 1.2rem; }
+.card p { margin: 0; color: var(--muted); font-size: .98rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 4px 0 0; list-style: none; }
+.tags li { font-size: .8rem; padding: 3px 10px; border-radius: 999px; background: var(--soft); color: var(--muted); }
+.card .link { margin-top: auto; padding-top: 6px; font-weight: 600; text-decoration: none; }
+.card .link:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+  .card { grid-template-columns: 1fr; }
+  .card .thumb { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+
+/* Contact */
+.contact-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; }
+.contact-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.contact-list span { color: var(--muted); width: 90px; font-size: .95rem; }
+.contact-list a { font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.contact-list a:hover { text-decoration: underline; }
+.copy { font: 500 .85rem var(--font); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); cursor: pointer; }
+.copy:hover { color: var(--ink); }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 24px; font-size: .88rem; color: var(--muted); }
+</style>
+<link rel="icon" href="images/me.png">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="name" href="#top">Robert Yashim</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <span class="available">Open to work · Based in China</span>
+        <h1>Audu Robert Yashim</h1>
+        <p class="role">Software &amp; AI Engineer, Web Developer</p>
+        <p class="intro">I build websites and software that people actually enjoy using, and I'm always looking for ways to make them smarter with AI.</p>
+        <div class="buttons">
+          <a class="btn btn-main" href="#projects">View my work</a>
+          <a class="btn btn-plain" href="#contact">Contact me</a>
+        </div>
+      </div>
+      <div class="photo">
+        <img src="images/me.png" alt="Audu Robert Yashim standing by a river in China">
+      </div>
+    </div>
+  </section>
+
+  <section class="block about" id="about">
+    <div class="wrap">
+      <h2>About me</h2>
+      <p>I'm Robert, a developer who likes building things that work in the real world, not just on my laptop.</p>
+      <p>I started out with HTML and CSS, got hooked on JavaScript, and later picked up Python, which is what pulled me into AI. Now I split my time between building websites for real businesses and figuring out how AI can make software more useful for the people using it.</p>
+      <p>I'm currently based in China. I enjoy taking a rough idea, working out what it really needs, and shipping something clean and reliable. If you have a project in mind, I'd love to hear about it.</p>
+      <ul class="skills" aria-label="Skills">
+        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li><li>AI Engineering</li><li>Web Development</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="card">
+          <a class="thumb" href="https://robatfit.com" target="_blank" rel="noopener" aria-label="Open the ROBAT website">
+            <img src="images/robat.jpg" alt="ROBAT home page" loading="lazy">
+          </a>
+          <div class="card-body">
+            <h3>ROBAT</h3>
+            <p>A complete online store for ROBAT, a premium gymwear brand. Shoppers can browse the collection, choose their size, pay securely and track their order. Orders and stock are stored in a real database, and payments are checked on the server.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li><li>Paystack</li><li>Netlify</li></ul>
+            <a class="link" href="https://robatfit.com" target="_blank" rel="noopener">Visit site →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="thumb" href="https://ailecharge.com" target="_blank" rel="noopener" aria-label="Open the AILE Charge website">
+            <img src="images/ailecharge.jpg" alt="AILE Charge home page: Power Anywhere" loading="lazy">
+          </a>
+          <div class="card-body">
+            <h3>AILE Charge</h3>
+            <p>The website for AILE Charge, a power bank rental service for restaurants, hotels, campuses and events. It explains how renting works (find, scan, charge, return), shows off the charging stations, and helps venues sign up as partners.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <a class="link" href="https://ailecharge.com" target="_blank" rel="noopener">Visit site →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>Have a project, a job opening, or just want to say hi? Send me a message and I'll get back to you.</p>
+      <ul class="contact-list">
+        <li><span>Email</span><a id="email" href="mailto:robertjerry5455@gmail.com">robertjerry5455@gmail.com</a><button class="copy" id="copy-email" type="button">Copy</button></li>
+        <li><span>WhatsApp</span><a href="https://wa.me/2349060569412" target="_blank" rel="noopener">+234 906 056 9412</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/bobbyyjerry" target="_blank" rel="noopener">@bobbyyjerry</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year">2026</span> Audu Robert Yashim</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const btn = document.getElementById('copy-email');
+  btn.addEventListener('click', () => {
+    const email = document.getElementById('email');
+    const done = (msg) => { btn.textContent = msg; setTimeout(() => btn.textContent = 'Copy', 1600); };
+    const selectIt = () => { const r = document.createRange(); r.selectNodeContents(email); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(email.textContent.trim()).then(() => done('Copied'), selectIt);
+    else selectIt();
+  });
+</script>
+</body>
+</html>
