@@ -105,6 +105,8 @@ section.block h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 20px; }
 .tags li { font-size: .8rem; padding: 3px 10px; border-radius: 999px; background: var(--soft); color: var(--muted); }
 .card .link { margin-top: auto; padding-top: 6px; font-weight: 600; text-decoration: none; }
 .card .link:hover { text-decoration: underline; }
+.card .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.card .links .link { margin-top: 0; }
 @media (max-width: 760px) {
   .card { grid-template-columns: 1fr; }
   .card .thumb { border-right: 0; border-bottom: 1px solid var(--line); }
@@ -171,6 +173,21 @@ footer .wrap { padding-block: 24px; font-size: .88rem; color: var(--muted); }
     <div class="wrap">
       <h2>Projects</h2>
       <div class="projects">
+        <article class="card">
+          <a class="thumb" href="https://subguardd.netlify.app" target="_blank" rel="noopener" aria-label="Open the SubGuard live demo">
+            <img src="images/subguard.jpg" alt="SubGuard dashboard showing estimated monthly and annual spend, upcoming payments and active free trials" loading="lazy">
+          </a>
+          <div class="card-body">
+            <h3>SubGuard</h3>
+            <p>A web app that keeps your subscriptions and free trials in one place, shows what they cost each month and year, and emails you before a renewal or a trial ends so you can cancel in time. It handles time zones, month-end renewal dates and several currencies, never sends the same reminder twice, and is covered by 118 automated tests.</p>
+            <ul class="tags"><li>Python</li><li>Flask</li><li>SQLite</li><li>JavaScript</li><li>Chart.js</li><li>Pytest</li></ul>
+            <div class="links">
+              <a class="link" href="https://subguardd.netlify.app" target="_blank" rel="noopener">Live demo →</a>
+              <a class="link" href="https://github.com/bobbyyjerry/SubGuard" target="_blank" rel="noopener">Source on GitHub →</a>
+            </div>
+          </div>
+        </article>
+
         <article class="card">
           <a class="thumb" href="https://robatfit.com" target="_blank" rel="noopener" aria-label="Open the ROBAT website">
             <img src="images/robat.jpg" alt="ROBAT home page" loading="lazy">
